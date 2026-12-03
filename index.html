@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pizza &amp; Burger — Pizza. Burger. No rules.</title>
 <meta name="description" content="Stone-baked pizza, loaded burgers, sharing platters and rice combos.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><!-- s2 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><!-- s3 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Hind+Siliguri:wght@500;700&family=Chakra+Petch:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 <style>
@@ -211,6 +211,7 @@ button{font:inherit;color:inherit}
 .card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .card .im.rd img{border-radius:50%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
 .card .im.sq img{border-radius:18px}
+.card .im.spin{overflow:hidden;border-radius:22px;box-shadow:0 20px 40px rgba(0,0,0,.45)}.card .im.spin img{border-radius:0;transition:transform 1.4s var(--ease)}.card:hover .im.spin img{transform:rotate(120deg) scale(1.45)}
 .card:hover .im.rd img{transform:rotate(120deg) scale(1.06)}
 .card:hover .im.sq img{transform:scale(1.06)}
 .card h4{font:italic 800 23px/1.1 Jost;margin:0 0 6px;transform:translateZ(24px)}
@@ -829,7 +830,7 @@ const tk=n=>'৳'+n.toLocaleString('en-US');
 
 /* ---------- data ---------- */
 const menu={
- pizza:[['hero-pizza.webp','Pepperoni Classic','Double pepperoni, mozzarella, tomato sauce',1150,1],['pz-beef.webp','Smoky Sausage','Sausage, red onion, peppers, mozzarella',1090,1],['pz-sausage.webp','Garden Feast','Olives, sweet corn, sausage, peppers',990,1],['pz-keema.webp','Margherita Fresca','Fresh mozzarella, basil, San Marzano tomato',950,1],['pz-fajita.webp','Spinach & Ricotta','Baby spinach, ricotta, garlic, mozzarella',1050,1],['pz-truffle.webp','Four Cheese Truffle','Four cheeses, mushroom, caramelised onion, truffle oil',1290,0],['pz-bbq.webp','BBQ Chicken','Grilled chicken, BBQ sauce, red onion, peppers, coriander',1150,0],['pz-pepsup.webp','Spicy Pepperoni Supreme','Pepperoni, jalapeño, chili flakes, stretchy mozzarella',1190,0],['pz-marg2.webp','Classic Margherita','San Marzano tomato, fior di latte, basil, olive oil',890,0]],
+ pizza:[['pzs-1.webp','Pepperoni Classic','Double pepperoni, mozzarella, tomato sauce',1150,0],['pzs-2.webp','Smoky Sausage','Sausage, red onion, peppers, mozzarella',1090,0],['pzs-3.webp','Garden Feast','Olives, sweet corn, sausage, peppers',990,0],['pzs-4.webp','Margherita Fresca','Fresh mozzarella, basil, San Marzano tomato',950,0],['pzs-5.webp','Spinach & Ricotta','Baby spinach, ricotta, garlic, mozzarella',1050,0],['pz-truffle.webp','Four Cheese Truffle','Four cheeses, mushroom, caramelised onion, truffle oil',1290,0],['pz-bbq.webp','BBQ Chicken','Grilled chicken, BBQ sauce, red onion, peppers, coriander',1150,0],['pz-pepsup.webp','Spicy Pepperoni Supreme','Pepperoni, jalapeño, chili flakes, stretchy mozzarella',1190,0],['pz-marg2.webp','Classic Margherita','San Marzano tomato, fior di latte, basil, olive oil',890,0]],
  platter:[['platter-black.webp','Tandoori Spread','Tandoori chicken, wings, kebabs, dips',2450,0],['platter-wood.webp','Grand Feast','Grilled meats, eggs, potatoes, salad',2650,0],['platter-dark.webp','BBQ Table','Grilled corn, sausages, skewers, fruit',2350,0],['platter-rice.webp','Family Spread','Curries, salads, fried bites, sides',1850,0]],
  combo:[['rc-1.webp','Teriyaki Chicken Rice Bowl','Glazed chicken, rice, salad, miso soup, pickles',520,0],['rc-2.webp','Thai Basil Chicken Rice','Basil chicken, fried egg, rice, tom yum, cucumber',480,0],['rc-3.webp','Egg Fried Rice & Beef Chilli','Egg fried rice, beef chilli, veg slaw, clear soup',550,0],['rc-4.webp','Pineapple Fried Rice','Prawn, chicken, cashew, raisin, served in pineapple',620,0],['rc-5.webp','Nasi Goreng Special','Spiced fried rice, satay, fried egg, crackers, sambal',540,0],['rc-6.webp','Fried Rice & Chilli Chicken','Egg fried rice, crispy chilli chicken, peppers',490,0]]};
 const burgers=[['Smoky BBQ Chicken','Grilled chicken, BBQ glaze, cheddar',390],['Double Cheese Crunch','Crispy fillet, double cheese, lettuce',450],['Naga Fire Burg','Naga mayo, jalapeño, onion rings',420]];
@@ -837,7 +838,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------- grid + tabs ---------- */
 const grid=$('#grid'),pill=$('#pill'),tabs=$$('#tabs button');
-function renderGrid(t){grid.innerHTML=menu[t].map((m,i)=>`<article class="card" style="animation-delay:${i*.08}s"><div class="im ${m[4]?'rd':'sq'}"><img src="img/${m[0]}" alt="${esc(m[1])}" loading="lazy"></div><h4>${esc(m[1])}</h4><p>${esc(m[2])}</p><div class="pr"><span>${tk(m[3])}</span><button class="add" data-add="${esc(m[1])}|${m[3]}|img/${m[0]}">Add +</button></div></article>`).join('');bindTilt()}
+function renderGrid(t){grid.innerHTML=menu[t].map((m,i)=>`<article class="card" style="animation-delay:${i*.08}s"><div class="im ${m[4]?'rd':'sq'}${t==='pizza'?' spin':''}"><img src="img/${m[0]}" alt="${esc(m[1])}" loading="lazy"></div><h4>${esc(m[1])}</h4><p>${esc(m[2])}</p><div class="pr"><span>${tk(m[3])}</span><button class="add" data-add="${esc(m[1])}|${m[3]}|img/${m[0]}">Add +</button></div></article>`).join('');bindTilt()}
 function movePill(b){if(!b||!pill)return;pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft}px)`}
 tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===b));movePill(b);renderGrid(b.dataset.t)});
 renderGrid('pizza');
