@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pizza &amp; Burger — Pizza. Burger. No rules.</title>
 <meta name="description" content="Stone-baked pizza, loaded burgers, sharing platters and rice combos.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><!-- s1 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><!-- s2 -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Hind+Siliguri:wght@500;700&family=Chakra+Petch:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 <style>
@@ -362,6 +362,22 @@ button{font:inherit;color:inherit}
 .gbar:hover{filter:brightness(1.08)}
 @media (max-width:860px){.bld{grid-template-columns:1fr}.bprev{position:relative;top:0;min-height:520px;order:-1}.spec{left:16px;top:auto;bottom:12vh;transform:none;width:60vw}.spec ul{display:none}.blb span{font-size:11px;letter-spacing:.08em}.blb span small{display:none}.extras{grid-template-columns:1fr}.blb.r{left:64%}.blb.l{right:64%}.bstage{width:min(46vh,64vw);top:46%}.hm{font-size:10px}.tlx{left:24px}.trx{display:none}}
 @media (prefers-reduced-motion:reduce){#pimg,.spot,.psmk,.gbar{animation:none!important}}
+
+.rgt{margin:0 0 clamp(26px,3vw,40px);font:italic 900 clamp(36px,4.4vw,66px)/1 Jost;letter-spacing:-.03em;color:#fff}
+.rgt .serif{font-weight:400}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);padding-bottom:clamp(40px,5vw,80px)}
+.rcard{background:#fff;color:#1b0d05;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(80,0,0,.35);opacity:0;transform:translateY(60px) scale(.96);transition:transform 1s var(--ease),opacity .9s,box-shadow .4s}
+.rgrid.vis .rcard{opacity:1;transform:none}
+.rgrid.vis .rcard:nth-child(2){transition-delay:.08s}.rgrid.vis .rcard:nth-child(3){transition-delay:.16s}.rgrid.vis .rcard:nth-child(4){transition-delay:.24s}.rgrid.vis .rcard:nth-child(5){transition-delay:.32s}.rgrid.vis .rcard:nth-child(6){transition-delay:.4s}
+.rcard:hover{box-shadow:0 34px 70px rgba(80,0,0,.5)}
+.ri{aspect-ratio:4/3;overflow:hidden}.ri img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.rcard:hover .ri img{transform:scale(1.08)}
+.rb{padding:18px 20px 20px}.rb h4{margin:0 0 6px;font:italic 800 20px/1.15 Jost}.rb p{margin:0 0 16px;font-size:14px;color:#6b5a4e;min-height:2.6em}
+.rr{display:flex;justify-content:space-between;align-items:center}.rr b{font:italic 900 22px Jost;color:var(--red)}
+.rcard .add{border-color:rgba(27,13,5,.2);color:#1b0d05}.rcard .add:hover{background:var(--red);color:#fff;border-color:var(--red)}
+@media (max-width:860px){.rgrid{grid-template-columns:1fr 1fr}}@media (max-width:540px){.rgrid{grid-template-columns:1fr}}
+.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:1100px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:none!important}}@media (max-width:540px){.bgrid{grid-template-columns:1fr!important}}
 /* ===== NEW PIZZA AD ===== */
 #newpz{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 70% 50%,#5c0d08 0%,#2a0705 45%,#0d0b0a 100%);padding:clamp(90px,12vw,160px) 0;isolation:isolate}
 #newpz .bgtxt{position:absolute;inset:auto 0 6% 0;white-space:nowrap;font:700 clamp(90px,16vw,260px)/1 "Hind Siliguri",sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,200,120,.14);z-index:-1;animation:bgm 40s linear infinite}
@@ -414,7 +430,7 @@ button{font:inherit;color:inherit}
 .bgh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,70px)}
 .bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,34px);perspective:1400px}
 .bcard{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/4;background:#1a1411;transform:translateY(120px) rotate(var(--r0)) scale(.9);opacity:0;transition:transform 1.3s var(--ease),opacity 1s,box-shadow .5s;box-shadow:0 30px 60px rgba(0,0,0,.4)}
-.bcard:nth-child(1){--r0:-10deg}.bcard:nth-child(2){--r0:0deg;transition-delay:.12s}.bcard:nth-child(3){--r0:10deg;transition-delay:.24s}
+.bcard{--r0:6deg}.bcard:nth-child(1){--r0:-10deg}.bcard:nth-child(2){--r0:0deg;transition-delay:.12s}.bcard:nth-child(3){--r0:10deg;transition-delay:.24s}
 .bgrid.vis .bcard{transform:none;opacity:1}
 .bcard img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .bcard:hover img{transform:scale(1.08)}
@@ -694,7 +710,7 @@ button{font:inherit;color:inherit}
       <article class="bcard"><span class="no">01</span><img src="img/bg-1.webp" alt="Double smash burger with pickles and cheese" loading="lazy"><div class="bi"><div><h4>Double Smash</h4><small>Two smashed patties, cheddar, pickles</small><b>৳480</b></div><button class="add" data-add="Double Smash|480|img/bg-1.webp">Add +</button></div></article>
       <article class="bcard"><span class="no">02</span><img src="img/bg-2.webp" alt="Burger with lettuce, tomato, red onion and cheese" loading="lazy"><div class="bi"><div><h4>Garden Classic</h4><small>Beef patty, lettuce, tomato, red onion</small><b>৳420</b></div><button class="add" data-add="Garden Classic|420|img/bg-2.webp">Add +</button></div></article>
       <article class="bcard"><span class="no">03</span><img src="img/bg-3.webp" alt="Brioche burger with tomato and melted cheese" loading="lazy"><div class="bi"><div><h4>Brioche Melt</h4><small>Glazed brioche, tomato, melted cheddar</small><b>৳450</b></div><button class="add" data-add="Brioche Melt|450|img/bg-3.webp">Add +</button></div></article>
-    </div>
+    <article class="bcard"><span class="no">04</span><img src="img/bg-4.webp" alt="Jalapeño Fire burger" loading="lazy"><div class="bi"><div><h4>Jalapeño Fire</h4><small>Red bun, pepper jack, jalapeño, crispy onions</small><b>৳520</b></div><button class="add" data-add="Jalapeño Fire|520|img/bg-4.webp">Add +</button></div></article><article class="bcard"><span class="no">05</span><img src="img/bg-5.webp" alt="Mushroom Swiss burger" loading="lazy"><div class="bi"><div><h4>Mushroom Swiss</h4><small>Swiss cheese, sautéed mushrooms, rocket, truffle mayo</small><b>৳540</b></div><button class="add" data-add="Mushroom Swiss|540|img/bg-5.webp">Add +</button></div></article><article class="bcard"><span class="no">06</span><img src="img/bg-6.webp" alt="Crispy Chicken burger" loading="lazy"><div class="bi"><div><h4>Crispy Chicken</h4><small>Buttermilk chicken, hot sauce, slaw, pickles</small><b>৳450</b></div><button class="add" data-add="Crispy Chicken|450|img/bg-6.webp">Add +</button></div></article><article class="bcard"><span class="no">07</span><img src="img/bg-7.webp" alt="Double Smash Bacon burger" loading="lazy"><div class="bi"><div><h4>Double Smash Bacon</h4><small>Two patties, bacon, caramelised onion, cheddar</small><b>৳590</b></div><button class="add" data-add="Double Smash Bacon|590|img/bg-7.webp">Add +</button></div></article></div>
     <p class="note">Sample names and prices — swap in your real menu.</p>
   </div>
 </section>
@@ -730,6 +746,7 @@ button{font:inherit;color:inherit}
     </div>
     <div class="plate" id="pl2"><img src="img/combo-2.webp" alt="Fried rice with grilled chicken, kebab skewer and salad"></div>
   </div>
+  <div class="wrap"><p class="kick" style="margin-top:clamp(50px,6vw,90px)">Rice platters</p><h3 class="rgt">Six bowls. <span class="serif">Zero regrets.</span></h3><div class="rgrid" id="rgrid"><article class="rcard"><div class="ri"><img src="img/rc-1.webp" alt="Teriyaki Chicken Rice Bowl" loading="lazy"></div><div class="rb"><h4>Teriyaki Chicken Rice Bowl</h4><p>Glazed chicken, rice, salad, miso soup, pickles</p><div class="rr"><b>৳520</b><button class="add" data-add="Teriyaki Chicken Rice Bowl|520|img/rc-1.webp">Add +</button></div></div></article><article class="rcard"><div class="ri"><img src="img/rc-2.webp" alt="Thai Basil Chicken Rice" loading="lazy"></div><div class="rb"><h4>Thai Basil Chicken Rice</h4><p>Basil chicken, fried egg, rice, tom yum, cucumber</p><div class="rr"><b>৳480</b><button class="add" data-add="Thai Basil Chicken Rice|480|img/rc-2.webp">Add +</button></div></div></article><article class="rcard"><div class="ri"><img src="img/rc-3.webp" alt="Egg Fried Rice & Beef Chilli" loading="lazy"></div><div class="rb"><h4>Egg Fried Rice & Beef Chilli</h4><p>Egg fried rice, beef chilli, veg slaw, clear soup</p><div class="rr"><b>৳550</b><button class="add" data-add="Egg Fried Rice & Beef Chilli|550|img/rc-3.webp">Add +</button></div></div></article><article class="rcard"><div class="ri"><img src="img/rc-4.webp" alt="Pineapple Fried Rice" loading="lazy"></div><div class="rb"><h4>Pineapple Fried Rice</h4><p>Prawn, chicken, cashew, raisin, served in pineapple</p><div class="rr"><b>৳620</b><button class="add" data-add="Pineapple Fried Rice|620|img/rc-4.webp">Add +</button></div></div></article><article class="rcard"><div class="ri"><img src="img/rc-5.webp" alt="Nasi Goreng Special" loading="lazy"></div><div class="rb"><h4>Nasi Goreng Special</h4><p>Spiced fried rice, satay, fried egg, crackers, sambal</p><div class="rr"><b>৳540</b><button class="add" data-add="Nasi Goreng Special|540|img/rc-5.webp">Add +</button></div></div></article><article class="rcard"><div class="ri"><img src="img/rc-6.webp" alt="Fried Rice & Chilli Chicken" loading="lazy"></div><div class="rb"><h4>Fried Rice & Chilli Chicken</h4><p>Egg fried rice, crispy chilli chicken, peppers</p><div class="rr"><b>৳490</b><button class="add" data-add="Fried Rice & Chilli Chicken|490|img/rc-6.webp">Add +</button></div></div></article></div></div>
 </section>
 
 <section id="box" class="band">
@@ -812,9 +829,9 @@ const tk=n=>'৳'+n.toLocaleString('en-US');
 
 /* ---------- data ---------- */
 const menu={
- pizza:[['hero-pizza.webp','Pepperoni Classic','Double pepperoni, mozzarella, tomato sauce',1150,1],['pz-beef.webp','Smoky Sausage','Sausage, red onion, peppers, mozzarella',1090,1],['pz-sausage.webp','Garden Feast','Olives, sweet corn, sausage, peppers',990,1],['pz-keema.webp','Margherita Fresca','Fresh mozzarella, basil, San Marzano tomato',950,1],['pz-fajita.webp','Spinach & Ricotta','Baby spinach, ricotta, garlic, mozzarella',1050,1]],
+ pizza:[['hero-pizza.webp','Pepperoni Classic','Double pepperoni, mozzarella, tomato sauce',1150,1],['pz-beef.webp','Smoky Sausage','Sausage, red onion, peppers, mozzarella',1090,1],['pz-sausage.webp','Garden Feast','Olives, sweet corn, sausage, peppers',990,1],['pz-keema.webp','Margherita Fresca','Fresh mozzarella, basil, San Marzano tomato',950,1],['pz-fajita.webp','Spinach & Ricotta','Baby spinach, ricotta, garlic, mozzarella',1050,1],['pz-truffle.webp','Four Cheese Truffle','Four cheeses, mushroom, caramelised onion, truffle oil',1290,0],['pz-bbq.webp','BBQ Chicken','Grilled chicken, BBQ sauce, red onion, peppers, coriander',1150,0],['pz-pepsup.webp','Spicy Pepperoni Supreme','Pepperoni, jalapeño, chili flakes, stretchy mozzarella',1190,0],['pz-marg2.webp','Classic Margherita','San Marzano tomato, fior di latte, basil, olive oil',890,0]],
  platter:[['platter-black.webp','Tandoori Spread','Tandoori chicken, wings, kebabs, dips',2450,0],['platter-wood.webp','Grand Feast','Grilled meats, eggs, potatoes, salad',2650,0],['platter-dark.webp','BBQ Table','Grilled corn, sausages, skewers, fruit',2350,0],['platter-rice.webp','Family Spread','Curries, salads, fried bites, sides',1850,0]],
- combo:[['combo-1.webp','Garden Rice Combo','Fragrant rice, glazed veg, chili sauce',450,0],['combo-2.webp','Chicken Fried Rice','Turmeric rice, chicken, lime, herbs',520,0],['combo-1.webp','Veg & Sour Combo','Fried rice, mixed veg, sweet & sour chicken',390,0]]};
+ combo:[['rc-1.webp','Teriyaki Chicken Rice Bowl','Glazed chicken, rice, salad, miso soup, pickles',520,0],['rc-2.webp','Thai Basil Chicken Rice','Basil chicken, fried egg, rice, tom yum, cucumber',480,0],['rc-3.webp','Egg Fried Rice & Beef Chilli','Egg fried rice, beef chilli, veg slaw, clear soup',550,0],['rc-4.webp','Pineapple Fried Rice','Prawn, chicken, cashew, raisin, served in pineapple',620,0],['rc-5.webp','Nasi Goreng Special','Spiced fried rice, satay, fried egg, crackers, sambal',540,0],['rc-6.webp','Fried Rice & Chilli Chicken','Egg fried rice, crispy chilli chicken, peppers',490,0]]};
 const burgers=[['Smoky BBQ Chicken','Grilled chicken, BBQ glaze, cheddar',390],['Double Cheese Crunch','Crispy fillet, double cheese, lettuce',450],['Naga Fire Burg','Naga mayo, jalapeño, onion rings',420]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1084,6 +1101,7 @@ function burgFrame(y,vh){const bs=$('#burg'),p=clamp((y-bs.offsetTop)/(bs.offset
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)np.classList.add('vis')}),{threshold:.3}).observe(np);
  for(let i=0;i<14;i++){const s=document.createElement('span');s.className='spk';const a=Math.random()*Math.PI*2,d=120+Math.random()*160;s.style.cssText=`left:${50+Math.cos(a)*30}%;top:${50+Math.sin(a)*30}%;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-80}px;animation-delay:${Math.random()*3}s`;npv.appendChild(s)}
  if(FINE&&!RM){npv.onpointermove=e=>{const r=npv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`rotateY(${x*22}deg) rotateX(${-y*22}deg) scale(1.03)`};npv.onpointerleave=()=>t.style.transform=''}
+ const rg=$('#rgrid');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)rg.classList.add('vis')}),{threshold:.1}).observe(rg);
  const bg=$('#bgrid');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)bg.classList.add('vis')}),{threshold:.2}).observe(bg);
  const pk=$('#perks');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)pk.classList.add('vis')}),{threshold:.3}).observe(pk);
  const fc=$('#fcard'),fs=$('#fstage');
